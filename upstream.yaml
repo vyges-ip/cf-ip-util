@@ -1,0 +1,22 @@
+schema_version: "vyges-upstream-v1"
+upstream:
+  type: "standalone"
+  repo: https://github.com/chipfoundry/CF_IP_UTIL
+  # Declared by consuming ChipFoundry IPs via their ip/dependencies.json
+  # (e.g. cf-uart -> { "CF_IP_UTIL": "v1.0.0" }). Upstream tag is CF_IP_UTIL-v1.0.0.
+  branch: CF_IP_UTIL-v1.0.0
+  commit: 93e97e8528932645d5026cde926dbca146982a2f
+  extracted_at: "2026-05-29T16:46:39Z"
+import:
+  rtl:
+    # Upstream ships the library at hdl/cf_util_lib.v; map to the Vyges rtl/ layout.
+    - path: "hdl"
+      map_to: "rtl"
+  readme:
+    - path: "README.md"
+license:
+  spdx: Apache-2.0
+  file: LICENSE
+# Upstream ships no LICENSE file (Apache-2.0 is declared in the RTL SPDX
+# headers); the canonical Apache-2.0 text is added in this mirror as LICENSE.
+metadata_locked: true
